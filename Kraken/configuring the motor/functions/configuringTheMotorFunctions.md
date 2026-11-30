@@ -1,4 +1,4 @@
-#Configuring the motor
+# Configuring the motor
 
 1. new TalonFX(canId, canBus)
 
