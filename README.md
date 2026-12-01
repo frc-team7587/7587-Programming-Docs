@@ -1,4 +1,5 @@
-# 7587-Programming-Docs
-Since the team is pivoting to using the CTRE Kraken motors it will be a good idea to write down what we learn throughout the season
+# Team 7587 Programming Docs
 
-Later I would like to turn this into a website but for now it will be a collection of txt/md files
+The deployable handbook website is in [`app/`](app/). It has a home page and separate guide pages for Kraken and REV motors.
+
+For setup, local preview, adding pages, and publishing instructions, see [`app/README.md`](app/README.md).
