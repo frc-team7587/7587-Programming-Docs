@@ -13,11 +13,11 @@ To make a production build, run `npm run build`. The finished site is placed in 
 
 ## Edit a motor guide
 
-The lesson text lives in the repository's `Kraken/` and `REV/` folders, alongside `app/`. Edit the existing Markdown file to change a lesson. To add a sidebar topic, copy a topic folder under the same platform and give it a new name. Keep one `.md` or `.mdx` file per folder. Its first line (`# Topic title`) names the sidebar link. Separate blocks with blank lines. In legacy Markdown lessons, a block starting with a number and a period becomes a subheading. Put source URLs in an optional `sources.txt` beside the note, one URL per line.
+The lesson text lives in `guides/Kraken/` and `guides/REV/` at the repository root. Edit the existing Markdown or MDX file to change a lesson. To add a sidebar topic, copy a topic folder under the same platform and give it a new name. Keep one `.md` or `.mdx` file per folder. Its first line (`# Topic title`) names the sidebar link. Separate blocks with blank lines. In legacy Markdown lessons, a block starting with a number and a period becomes a subheading. Put source URLs in an optional `sources.txt` beside the note, one URL per line.
 
 ## Sidebar order
 
-Edit `Kraken/order.txt` or `REV/order.txt` to rearrange lessons. List the exact topic folder names, one per line, in your preferred order. New topic folders missing from the list appear at the end in alphabetical order.
+Edit `guides/Kraken/order.txt` or `guides/REV/order.txt` to rearrange lessons. List the exact topic folder names, one per line, in your preferred order. New topic folders missing from the list appear at the end in alphabetical order.
 
 ## Website styling
 
@@ -37,7 +37,7 @@ The main `src/styles.css` imports the smaller stylesheets in `src/styles/`.
 
 ## Interactive lessons (MDX)
 
-Use `.mdx` for new lessons that need standard Markdown formatting, fenced code blocks, or React components. See `Kraken/example/example.mdx` for a working example. Keep the title on the first line, then import any components you need from `app/src/components/`. Use Markdown headings such as `## Java example` and regular fenced code blocks with a language name such as `java`.
+Use `.mdx` for new lessons that need standard Markdown formatting, fenced code blocks, or React components. See `guides/Kraken/example/example.mdx` for a working example. Keep the title on the first line, then import any components you need from `../../../app/src/components/`. Use Markdown headings such as `## Java example` and regular fenced code blocks with a language name such as `java`.
 
 The included `Quiz` component takes a question, an array of options, and a zero-based correct-answer index. New interactive components can be added in `app/src/components/` and imported into any MDX lesson. Restart Vite after changing its configuration.
 
