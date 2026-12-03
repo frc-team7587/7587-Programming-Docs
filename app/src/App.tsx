@@ -1,6 +1,8 @@
 import teamLogo from '../img/pixel-7587-logo.png';
-import { Link, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage';
+import ExamplesPage from './pages/ExamplesPage';
 import MotorGuide from './pages/MotorGuide';
 import Settings from './Settings';
 
@@ -15,6 +17,14 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === '/' && location.hash === '#resources') {
+      document.getElementById('resources')?.scrollIntoView({ block: 'start' });
+    }
+  }, [location]);
+
   return (
     <>
       <header className="site-header">
@@ -22,6 +32,7 @@ export default function App() {
           <img className="team-logo" src={teamLogo} alt="" /><span><span className="brand-divider"> / </span><small>PROGRAMMING</small></span>
         </Link>
         <div className="header-actions">
+          <Link className="header-link" to="/examples" aria-current={location.pathname === '/examples' ? 'page' : undefined}>Examples</Link>
           <Link className="header-link" to="/#resources">Resources</Link>
           <Settings />
         </div>
@@ -29,6 +40,7 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/examples" element={<ExamplesPage />} />
         <Route path="/guides/kraken" element={<MotorGuide platform="Kraken" />} />
         <Route path="/guides/rev" element={<MotorGuide platform="REV" />} />
         {/* ADD A PAGE ROUTE HERE when you create another guide page. */}

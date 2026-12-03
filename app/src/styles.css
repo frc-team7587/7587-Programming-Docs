@@ -194,6 +194,10 @@ body { background-image: radial-gradient(#13234314 1px, transparent 1px); backgr
 }
 
 .header-actions { display: flex; align-items: center; gap: 12px; }
+.examples-grid { margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.examples-grid h2 { font-size: 34px; margin: 12px 0; line-height: 1.1; }
+.header-actions { flex-wrap: wrap; }
+.header-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 .settings { position: relative; }
 .settings summary { cursor: pointer; }
 .settings-panel {
