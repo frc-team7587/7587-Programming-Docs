@@ -2,6 +2,7 @@ import teamLogo from '../img/pixel-7587-logo.png';
 import { Link, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import MotorGuide from './pages/MotorGuide';
+import Settings from './Settings';
 
 function NotFoundPage() {
   return (
@@ -20,7 +21,10 @@ export default function App() {
         <Link className="brand" to="/" aria-label="Team 7587 Programming home">
           <img className="team-logo" src={teamLogo} alt="" /><span><span className="brand-divider"> / </span><small>PROGRAMMING</small></span>
         </Link>
-        <Link className="header-link" to="/#resources">Resources ↗</Link>
+        <div className="header-actions">
+          <Link className="header-link" to="/#resources">Resources</Link>
+          <Settings />
+        </div>
       </header>
 
       <Routes>
