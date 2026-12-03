@@ -1,3 +1,4 @@
 configuring the motor
 talon fx configuration settings
+setting up the motor
 example
