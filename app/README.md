@@ -11,13 +11,21 @@ This is the website app folder. It uses React, TypeScript, and Vite. Guide links
 
 To make a production build, run `npm run build`. The finished site is placed in `app/dist`.
 
-## Add a guide page
+## Edit a motor guide
 
-1. Make a new file in `src/pages`, such as `SwerveGuidePage.tsx`. Use `KrakenGuidePage.tsx` as the simple example.
-2. Add the guide's title, URL path, description, and card color to `src/data/guides.ts`.
-3. Add a route for the new page in `src/App.tsx`.
+The lesson text lives in the repository's `Kraken/` and `REV/` folders, alongside `app/`. Edit the existing Markdown file to change a lesson. To add a sidebar topic, copy a topic folder under the same platform and give it a new name. Keep one `.md` or `.mdx` file per folder. Its first line (`# Topic title`) names the sidebar link. Separate blocks with blank lines. In legacy Markdown lessons, a block starting with a number and a period becomes a subheading. Put source URLs in an optional `sources.txt` beside the note, one URL per line.
 
-The `// ADD A GUIDE...` comments in those files mark the exact spots. This keeps guide content in its own page and the home page cards in one easy-to-find list.
+## Sidebar order
+
+Edit `Kraken/order.txt` or `REV/order.txt` to rearrange lessons. List the exact topic folder names, one per line, in your preferred order. New topic folders missing from the list appear at the end in alphabetical order.
+
+## Interactive lessons (MDX)
+
+Use `.mdx` for new lessons that need standard Markdown formatting, fenced code blocks, or React components. See `Kraken/example/example.mdx` for a working example. Keep the title on the first line, then import any components you need from `app/src/components/`. Use Markdown headings such as `## Java example` and regular fenced code blocks with a language name such as `java`.
+
+The included `Quiz` component takes a question, an array of options, and a zero-based correct-answer index. New interactive components can be added in `app/src/components/` and imported into any MDX lesson. Restart Vite after changing its configuration.
+
+`src/App.tsx` routes both platforms to `src/pages/MotorGuide.tsx`, which draws the sidebar and selected article. `src/data/guideTopics.ts` uses Vite to import the notes as plain text and group them by platform. The folder name identifies the topic in the URL. To change the home page card descriptions, edit `src/data/guides.ts`.
 
 ## Publish with Firebase Hosting (Google)
 

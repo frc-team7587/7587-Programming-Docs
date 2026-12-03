@@ -1,0 +1,3 @@
+configuring the motor
+talon fx configuration settings
+example
