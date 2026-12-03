@@ -1,0 +1,33 @@
+# Start here: what talks to a Kraken?
+
+Imagine an intake roller with a white stripe painted on it. Your teammate holds A and the stripe starts going around. To explain that one observation, follow two messages: an instruction going **to** the motor controller and a measurement coming **back**.
+
+## Follow the instruction
+
+1. The **roboRIO** is the computer running your Java program. WPILib reads the gamepad. Your code decides what pressing A means.
+2. A **subsystem** groups the code for one part of the robot, such as the intake. A **command** describes an action that subsystem can perform, such as jogging the roller while someone holds a button.
+3. **Phoenix 6** is CTRE's library. It gives Java a way to send instructions to the **Talon FX**, the controller built into the Kraken. The controller adjusts the electrical output that makes the motor shaft turn.
+4. The message travels over **CAN**, a network shared by robot devices. The **bus** identifies the network and the **CAN ID** helps identify the device on it. In the next lesson, the variable named `canId` comes from the team's device list.
+
+## Follow the measurement back
+
+An **encoder** measures rotation. Imagine counting how often the white stripe passes a mark. Counting turns tells you how far the roller has rotated. Counting turns *per second* tells you how fast it is rotating. The Kraken's built-in sensor observes the motor shaft. Gears between that shaft and the roller can make the two turn at different speeds.
+
+**Predict:** The motor makes two forward turns, stops, and stays still. Assume its starting position was zero. What position and velocity would you expect a moment later?
+
+<details>
+<summary>Check your prediction</summary>
+
+The motor position is still two turns. Its velocity is zero turns per second. A stopped motor can have a nonzero position. On a dashboard, check the unit beside the number before deciding whether anything is wrong.
+
+</details>
+
+## Read three Phoenix calls
+
+Read these excerpts from the next lesson aloud. For each one, ask what changes when the line runs.
+
+- `new TalonFX(canId)` gives the program a handle for the controller at that address. Creating the handle does not ask for motion.
+- `motor.getConfigurator().apply(config)` sends settings to the device. For example, a current limit sets a boundary on electrical current, measured in amps.
+- `motor.setControl(duty.withOutput(0.10))` sends a motion request. Here the number means a fraction of available output. You still need the encoder to find out how fast the motor actually turned.
+
+Next, open **Your first Kraken subsystem**. On the first pass, find those three lines. On the second, trace what happens when setup succeeds and when it fails.

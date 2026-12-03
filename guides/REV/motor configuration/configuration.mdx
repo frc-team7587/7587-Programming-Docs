@@ -1,3 +1,58 @@
-# NEO motor configuration
+# Configure a SPARK MAX and jog a roller
 
-Use this topic for the team's configuration examples. For each mechanism, document its positive direction, idle behavior, and the reason for its current limit.
+Build on NeoRoller from the first lesson. Decide what counts as forward for the roller, what it should do at neutral, and which motor current limit your team approved for this mechanism. These decisions belong in startup code so a replacement controller receives the same setup.
+
+## Apply the setup in the constructor
+
+Add these imports to NeoRoller.java and add a field named `private final boolean ready;` beside the motor and encoder fields.
+
+```java
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.REVLibError;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.config.SparkMaxConfig;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj2.command.Command;
+```
+
+Replace the constructor with this version. Update the call in RobotContainer to pass the team's current limit in amps as the second argument.
+
+```java
+public NeoRoller(int canId, int currentLimitAmps) {
+    motor = new SparkMax(canId, MotorType.kBrushless);
+    encoder = motor.getEncoder();
+
+    var config = new SparkMaxConfig();
+    config.inverted(false);
+    config.idleMode(IdleMode.kCoast);
+    config.smartCurrentLimit(currentLimitAmps);
+
+    var result = motor.configure(config, ResetMode.kResetSafeParameters,
+                                PersistMode.kPersistParameters);
+    ready = result == REVLibError.kOk;
+    if (!ready) {
+        DriverStation.reportError("SPARK MAX " + canId + " setup: " + result, false);
+    }
+}
+```
+
+Changing the config object only describes the desired settings. The configure call sends them to the SPARK MAX. The reset mode starts safe parameters at their defaults, and the persist mode saves the resulting settings across power cycles. Do this during startup. Coast allows the roller to spin down after release. Brake resists rotation at neutral and cannot guarantee that a mechanism holds a position.
+
+## Give the driver a hold-to-run command
+
+Add this method inside NeoRoller:
+
+```java
+public Command jog() {
+    return runEnd(() -> {
+        if (ready) {
+            motor.set(0.10);
+        }
+    }, motor::stopMotor);
+}
+```
+
+In RobotContainer's binding method, add `driver.a().whileTrue(roller.jog());`, using your CommandXboxController and NeoRoller field names. The parentheses in roller.jog() build the command during setup. WPILib runs its action later, while the button is held. The method reference motor::stopMotor gives the scheduler the cleanup action to run on release or interruption.
+
+A demand of 0.10 means 10% output. On a mentor-supervised, secured test fixture, check that release removes the demand and that the measured direction matches your notes. Have an operator ready to disable. If the configuration failed, read the Driver Station error before testing again.

@@ -1,0 +1,47 @@
+# Start here: from a Java method to a moving roller
+
+Picture a game piece touching an intake roller. The roller turns because a **motor** turns its shaft. In this guide the motor is a **NEO**. A separate box, the **SPARK MAX**, controls the electrical output going to that motor. Your Java program runs on a third device, the **roboRIO**, and sends messages to the SPARK MAX.
+
+## Start with Java you can run on paper
+
+```java
+class RollerCounter {
+    private int turns = 0;
+
+    public void countTurn() {
+        turns = turns + 1;
+    }
+
+    public int getTurns() {
+        return turns;
+    }
+}
+```
+
+A **class** describes what an object remembers and what it can do. Here the field named turns remembers a number. One method changes it; the other returns it to whoever asked. Imagine marking the roller with tape and calling countTurn each time the mark comes around.
+
+```java
+RollerCounter counter = new RollerCounter();
+counter.countTurn();
+counter.countTurn();
+int observed = counter.getTurns();
+```
+
+**Predict:** What value does observed receive? What happens if you call getTurns again?
+
+<details>
+<summary>Trace the value</summary>
+
+Creating the object starts its turns field at 0. The next two calls change that same field to 1 and then 2. Both reads give 2 because the body of getTurns only returns the stored number. Reading a value and changing it are separate operations.
+
+</details>
+
+## Transfer the idea to the robot
+
+In the next lesson, `motor` holds a Java object that can send messages to a real SPARK MAX. Calling `motor.getEncoder()` gives the program access to the sensor that measures the motor's rotation. The sensor does the counting for you.
+
+- **WPILib** supplies the structure of the robot program. A subsystem is the class where the team keeps one mechanism's hardware and actions together.
+- **REVLib** supplies the Java classes for talking to REV hardware. An import makes a class name available in a source file. The project also needs the library installed so the compiler can find that class.
+- **CAN** is the communication network carrying messages between the roboRIO and controllers. A CAN ID is a device address. A number like 8 in a constructor identifies a controller; it doesn't ask for eight turns.
+
+When you open **From Java to a NEO subsystem**, look for the fields, the constructor that fills them, and the method that reads a measurement. Those are the same three pieces you just traced.

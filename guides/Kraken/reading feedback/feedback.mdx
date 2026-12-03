@@ -1,0 +1,35 @@
+# Read Kraken feedback and choose a control request
+
+import Quiz from '../../../app/src/components/Quiz';
+
+A WPILib command can ask for speed every scheduler cycle. Phoenix can close the loop on the Talon FX itself. Before switching control modes, establish what one rotation and a positive velocity mean on this mechanism.
+
+## Follow a measurement
+
+Add this diagnostic method inside the KrakenRoller class. Phoenix returns status signals that carry a value and a communication status. Check the status before trusting the number.
+
+```java
+public void logVelocity() {
+    var speed = motor.getVelocity();
+    if (speed.getStatus().isOK()) {
+        edu.wpi.first.wpilibj.smartdashboard.SmartDashboard.putNumber(
+            "Roller/velocity (turns per second)", speed.getValueAsDouble());
+    }
+}
+```
+
+Call the method from periodic while debugging. A dashboard value can remain on screen after communication fails. Check device status in Tuner X if a number freezes.
+
+For integrated rotor feedback with default ratios, one motor turn reads as one turn. Suppose a gearbox takes five motor turns per roller turn. Setting config.Feedback.SensorToMechanismRatio to 5 before applying the configuration makes position and velocity refer to the roller. At 25 motor turns per second, expect 5 roller turns per second. Dividing that result by five again would underreport the speed.
+
+## Choose the quantity you intend to control
+
+- Use `DutyCycleOut` for a fraction of the available output. A roller can slow under load even as the request stays constant.
+- Use `VelocityVoltage` for a target velocity in mechanism rotations per second. Configure the feedback ratio and tune the selected slot before expecting the measured velocity to follow a target.
+- Use `PositionVoltage` for a target position in mechanism rotations. A relative encoder needs a known physical reference for absolute mechanism positions. Calling setPosition changes the reported coordinate. Sending a position request commands motion.
+
+## Diagnose a mismatch
+
+If measured speed is exactly a gear ratio off, trace the units from motor to mechanism before adjusting gains. If output is requested but speed stays near zero, stop the test and check device faults, current limiting, and the mechanism with your mentor. Raising gains cannot repair a jam.
+
+<Quiz question="A 5:1 reduction is already configured in Phoenix. The mechanism velocity signal reads 3 turns per second. What is the roller speed?" options={["0.6 turns per second", "3 turns per second", "15 turns per second"]} correct={1} />

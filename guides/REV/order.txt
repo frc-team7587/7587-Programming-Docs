@@ -1,2 +1,5 @@
+start here
 controller setup
 motor configuration
+encoder practice
+reading a dashboard

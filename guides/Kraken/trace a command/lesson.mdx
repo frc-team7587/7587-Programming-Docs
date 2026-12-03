@@ -1,0 +1,50 @@
+# Practice: trace one button press
+
+Read this small part of KrakenRoller with a pencil. Assume the robot is enabled, the roller starts still, and startup configuration succeeded. You can do the whole exercise on paper.
+
+```java
+return runEnd(() -> {
+    if (ready) {
+        motor.setControl(duty.withOutput(0.10));
+    }
+}, motor::stopMotor);
+```
+
+**How to read the punctuation:** The block after `() ->` is an action WPILib can run later. The comma after the block separates that action from a second one. The second action, `motor::stopMotor`, tells WPILib which method to call when the command ends.
+
+## Which line runs when?
+
+The binding is `driver.a().whileTrue(roller.jog());`. Predict the controller instruction at each point: the program creates the binding, the driver presses A, the driver keeps holding A, then the driver releases A.
+
+<details>
+<summary>Walk through the four moments</summary>
+
+1. **Create the binding.** Calling jog builds a command. The scheduler now knows which command goes with the A button. The motor has received no jog request yet.
+2. **Press.** The trigger schedules the command. When its action runs, ready is true and the controller receives the 0.10 request.
+3. **Hold.** On subsequent scheduler passes, the same action repeats. Each call requests 0.10. Ten calls do not add up to full output.
+4. **Release.** The trigger cancels the running command. Its end action calls stopMotor. A spinning roller can take time to come to rest.
+
+</details>
+
+## Be the programmer reading the log
+
+Here are invented readings from a roller configured to report roller turns per second. The requested output column records what the program asked the controller to do.
+
+```text
+Moment           Requested output     Measured roller speed
+Before press          0.00                  0 turns/s
+While held            0.10                  3 turns/s
+Just released         0.00                  2 turns/s
+A moment later        0.00                  0 turns/s
+```
+
+A teammate says, “The button release is broken because the third row still says 2.” Which column would you show them first? What would you inspect if the requested output *stayed* at 0.10 after release?
+
+<details>
+<summary>Compare your diagnosis</summary>
+
+The third row shows that the stop request already happened. The last two measurements are consistent with a roller slowing down. If the request stayed at 0.10, trace the button binding and the command's end action, then check whether another command sends output to the same controller. Changing an encoder conversion would only change the displayed speed.
+
+</details>
+
+**One more case:** Set ready to false in your paper trace. Pressing A can still schedule the command, but the if statement skips the output request. Which message from the constructor would help you explain that to the driver?

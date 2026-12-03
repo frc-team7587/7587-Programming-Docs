@@ -1,0 +1,54 @@
+# Practice: what did the roller actually do?
+
+A teammate asks how many turns a roller made during a one-second test. The dashboard has two numbers: position in motor rotations and velocity in motor revolutions per minute (RPM). Which one would you use? Work through these invented readings without a robot.
+
+```text
+Time       Motor position       Motor velocity
+0 s        12 rotations           0 RPM
+1 s        18 rotations         600 RPM
+2 s        28 rotations         600 RPM
+3 s        31 rotations           0 RPM
+```
+
+## Use the endpoints
+
+During the first second, the position starts at 12 and ends at 18. Subtract: 18 minus 12 is **6 motor turns**. Starting the test at a nonzero position is fine when you care about distance moved during an interval.
+
+**Your turn:** During the *second* second (time 1 to time 2), how many motor turns occurred? Suppose it takes two motor turns to make one roller turn. How many roller turns occurred?
+
+<details>
+<summary>Check the units and arithmetic</summary>
+
+28 minus 18 gives 10 motor turns. Pair those turns into groups of two: you get 5 roller turns. The 600 RPM reading also makes sense here. At a steady 600 rotations per minute, the motor makes 10 turns each second.
+
+</details>
+
+## Catch a believable mistake
+
+A student estimates the first second's travel using the speed at time 1. They divide 600 by 60 and write down 10 turns. Why does the position measurement give 6?
+
+<details>
+<summary>Explain the difference</summary>
+
+600 RPM is the speed at the end of the interval. The motor started at rest and could have sped up during that second. Using the endpoint speed for the entire second assumes it traveled that fast the whole time. Subtracting positions directly measures the net change.
+
+</details>
+
+## Write the calculation in Java
+
+Fill in a method named rollerTurnsBetween. It should accept a starting motor position, an ending motor position, and the number of motor turns per roller turn. Assume the ratio is positive. Test it on paper with 18, 28, and 2. Then swap 18 and 28 to represent reverse travel.
+
+<details>
+<summary>Compare with one implementation</summary>
+
+```java
+static double rollerTurnsBetween(double startMotorTurns, double endMotorTurns,
+                                 double motorTurnsPerRollerTurn) {
+    double motorTravel = endMotorTurns - startMotorTurns;
+    return motorTravel / motorTurnsPerRollerTurn;
+}
+```
+
+The forward case returns 5.0; the reverse case returns -5.0. The sign tells you which way the position changed. Using double also keeps fractional turns. These inputs assume default encoder units: if the encoder already reports roller turns, subtract its two readings directly.
+
+</details>

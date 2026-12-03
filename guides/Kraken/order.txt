@@ -1,4 +1,7 @@
+start here
+setting up the motor
+trace a command
+reading feedback
 configuring the motor
 talon fx configuration settings
-setting up the motor
 example

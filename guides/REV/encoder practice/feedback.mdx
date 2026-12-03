@@ -1,0 +1,30 @@
+# Make sense of encoder readings
+
+import Quiz from '../../../app/src/components/Quiz';
+
+Larry's roller could turn at a different speed from its NEO because gears sit between the two shafts. Start by labeling both shafts on a sketch. A number labeled “speed” can look perfectly reasonable while describing the wrong shaft.
+
+## Put a measurement on the dashboard
+
+Add this method to NeoRoller from the earlier lessons. WPILib calls periodic repeatedly, so it is a convenient place to publish the latest reading. This example assumes the encoder still has default conversion factors.
+
+```java
+@Override
+public void periodic() {
+    edu.wpi.first.wpilibj.smartdashboard.SmartDashboard.putNumber(
+        "NeoRoller/motor RPM", motorRpm());
+}
+```
+
+For a sample gearbox with four motor turns per roller turn, a reading of 1,200 motor RPM means 300 roller RPM, or 5 roller turns per second. Relative position and velocity need different arithmetic if you want turns and turns per second. Divide motor position by four. Divide motor RPM by four and then by sixty.
+
+If you later set encoder conversion factors in SparkMaxConfig, put the conversion in one place and rename your getter and dashboard label to match the resulting units. Relative position tracks motion from a reference. If you need the angle of a pivot at startup, establish how the robot knows its starting angle.
+
+## Read a test result
+
+- **The project fails to build at a REV import.** Check the project's REVLib dependency and season. Hardware changes cannot resolve a Java import.
+- **Configuration reports an error.** With the robot disabled, compare the ID in the message to the controller in REV Hardware Client and check device status.
+- **The controller reports output but the encoder stays near zero.** End the test. With power removed, have a mentor check the encoder connection and whether the mechanism can move freely.
+- **Speed drops when load increases.** With fixed percent output, that can be expected. If the mechanism needs a particular speed, the next design step is velocity closed-loop control: compare a target with measured velocity and have the controller adjust output. Verify units and direction before tuning.
+
+<Quiz question="A NEO reads 1,200 RPM with default encoder settings. Four motor turns drive one roller turn. What should a roller turns/second display show?" options={["5", "300", "20"]} correct={0} />

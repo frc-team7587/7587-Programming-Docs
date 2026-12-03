@@ -1,3 +1,41 @@
-# SPARK MAX setup
+# From Java to a NEO subsystem
 
-Record each controller’s CAN ID and mechanism here so teammates can match the robot wiring to the Java constants.
+A NEO is the motor. A SPARK MAX is the controller that powers it. Your robot program runs on the roboRIO and sends requests to the SPARK MAX over CAN. When you write `new SparkMax(...)`, Java creates a handle for a controller already on the robot. The constructor arguments identify which device to talk to and what kind of motor it drives.
+
+## Start with the robot project
+
+1. Open a 2026 WPILib Java command-based project. Add the 2026 REVLib vendor dependency using WPILib's vendor library manager. Build the project before adding mechanism code. An unresolved REV import points to the Java project setup.
+2. With the robot disabled, use REV Hardware Client to identify the SPARK MAX. Record its CAN ID beside the mechanism name. Use the same ID in the robot project. A successful Java build cannot tell you whether the physical device has that address.
+3. Put the class below in frc/robot/subsystems/NeoRoller.java under src/main/java. This first version only reads the encoder. The next lesson adds output control.
+
+```java
+package frc.robot.subsystems;
+
+import com.revrobotics.RelativeEncoder;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+public class NeoRoller extends SubsystemBase {
+    private final SparkMax motor;
+    private final RelativeEncoder encoder;
+
+    public NeoRoller(int canId) {
+        motor = new SparkMax(canId, MotorType.kBrushless);
+        encoder = motor.getEncoder();
+    }
+
+    public double motorRpm() {
+        return encoder.getVelocity();
+    }
+}
+```
+
+## Read the class as Java
+
+- **Fields** keep the motor and encoder handles available between method calls. The final keyword means each field keeps its assigned reference. The speed the encoder reports can still change.
+- **The constructor** receives an integer ID. Create one NeoRoller instance in RobotContainer using the team's verified ID. Creating another object does not create a second physical motor.
+- **The method** returns a measurement. With default conversion factors, getVelocity returns motor revolutions per minute and getPosition returns accumulated motor rotations.
+- **The superclass** makes this mechanism a WPILib subsystem. The command scheduler can reserve it for one command at a time when commands declare the subsystem as a requirement.
+
+**Try it on paper:** An encoder reports 600 RPM for one second. That is 10 motor rotations. If six motor turns produce one roller turn, how far did the roller turn? About 1.67 turns. Notice how the answer changes when you specify which shaft you mean.
