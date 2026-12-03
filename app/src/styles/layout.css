@@ -1,0 +1,47 @@
+/* Shared header, footer, logo, page spacing, and responsive page layout. */
+.site-header {
+  min-height: 94px;
+  margin: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand-mark { width: 46px; height: 46px; display: grid; place-items: center; background: var(--primary); color: var(--accent); font-size: 26px; }
+.brand strong { font-size: 28px; letter-spacing: -.04em; }
+.brand-divider { padding: 0 9px; color: #526481; }
+
+.page-shell { max-width: 1500px; margin: 0 auto; padding: 34px 36px 70px; }
+
+.guide-page { min-height: calc(100vh - 160px); padding-top: 54px; }
+
+.site-footer { margin: 0 36px; padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font: 400 18px var(--font-body); letter-spacing: .04em; }
+.site-footer span { margin: 0 8px; }
+
+.team-logo { width: clamp(74px, 8vw, 112px); }
+
+.site-header { border-bottom: 3px solid var(--ink); }
+
+.site-footer { border-top: 3px solid var(--ink); }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.header-actions { flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .site-header { min-height: 76px; margin: 0 18px; }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand strong { font-size: 23px; }
+  .brand small { font-size: 15px; }
+  .page-shell { padding: 22px 18px 48px; }
+  .site-footer { margin: 0 18px; }
+  .brand { gap: 5px; }
+  .brand-divider { padding: 0 3px; }
+}
+
+@media (max-width: 540px) {
+  .site-header { flex-wrap: wrap; gap: 10px; padding: 12px 0; }
+  .header-actions { margin-left: auto; gap: 8px; }
+  .brand > span { display: none; }
+}

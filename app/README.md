@@ -19,6 +19,22 @@ The lesson text lives in the repository's `Kraken/` and `REV/` folders, alongsid
 
 Edit `Kraken/order.txt` or `REV/order.txt` to rearrange lessons. List the exact topic folder names, one per line, in your preferred order. New topic folders missing from the list appear at the end in alphabetical order.
 
+## Website styling
+
+The main `src/styles.css` imports the smaller stylesheets in `src/styles/`.
+
+| File | What to edit |
+| --- | --- |
+| `base.css` | Fonts, shared colors, and the page background |
+| `layout.css` | Header, footer, logo, and page spacing |
+| `home.css` | Homepage banner and resources |
+| `cards.css` | Motor and example cards |
+| `guides.css` | Sidebar, articles, and interactive lesson styles |
+| `buttons.css` | Shared button styles |
+| `settings.css` | Settings dropdown and checkboxes |
+| `arrows.css` | Pixel and standard arrow icons |
+| `preferences.css` | Dark mode and readable font overrides |
+
 ## Interactive lessons (MDX)
 
 Use `.mdx` for new lessons that need standard Markdown formatting, fenced code blocks, or React components. See `Kraken/example/example.mdx` for a working example. Keep the title on the first line, then import any components you need from `app/src/components/`. Use Markdown headings such as `## Java example` and regular fenced code blocks with a language name such as `java`.

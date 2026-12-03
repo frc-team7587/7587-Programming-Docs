@@ -1,0 +1,42 @@
+/* Global fonts, team colors, page background, basic element styles, and focus outlines. */
+:root {
+  /* Change these fonts to update the typography across the handbook. */
+  --font-heading: 'Pixelify Sans', 'Courier New', monospace;
+  --font-body: 'VT323', 'Courier New', monospace;
+  --font-code: 'IBM Plex Mono', 'Courier New', monospace;
+  font-family: var(--font-body);
+  color: #132343;
+  background: #f7f7f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+  font-weight: 400;
+  font-size: 23px;
+  --primary: #172d65;
+  --accent: #ffa51c;
+  --ink: #132343;
+  --muted: #465572;
+  --line: #c0cbe0;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 600; }
+code, pre, kbd { font-family: var(--font-code); font-size: 0.8em; }
+
+.brand small, .eyebrow, .card-eyebrow, .figure-caption { font-family: var(--font-body); font-size: 20px; font-weight: 400; letter-spacing: .04em; }
+
+/* Retro game UI: hard edges, solid colors, and offset pixel shadows. */
+:root {
+  background: #f2f4f9;
+  --ink: #132343;
+  --line: #8999b5;
+  --pixel-shadow: 5px 5px 0 var(--ink);
+}
+body { background-image: radial-gradient(#13234314 1px, transparent 1px); background-size: 8px 8px; }
+
+.team-logo, .robot-art, .motor-art { display: block; height: auto; image-rendering: pixelated; }
+
+:focus-visible { outline: 3px solid #d97500; outline-offset: 3px; }

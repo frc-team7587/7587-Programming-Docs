@@ -1,0 +1,41 @@
+/* Motor guide and example cards, card grids, and motor sprite sizing. */
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.guide-card { padding: 30px 32px 24px; border: 1px solid #b6c6ed; border-radius: 6px; }
+.guide-card.green { background: #e8efff; }
+.guide-card.orange { background: #f6eee1; border-color: #ddc9ae; }
+.card-eyebrow { display: flex; align-items: center; gap: 14px; text-transform: uppercase; }
+.card-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: #315dd9; color: white; font-family: Arial, sans-serif; font-size: 20px; }
+.orange .card-icon { background: #a55722; }
+.guide-card h3 { margin: 28px 0 12px; font-size: 34px; letter-spacing: 0; }
+.guide-card > p:not(.card-eyebrow) { min-height: 56px; margin: 0; font-size: 25px; line-height: 1.35; }
+
+.motor-art-slot {
+  width: 64px;
+  height: 48px;
+  flex: 0 0 64px;
+  display: grid;
+  place-items: center;
+}
+.motor-art { width: 58px; }
+.motor-art-rev { transform: scale(1.1); }
+
+.guide-grid { gap: 28px; }
+.guide-card {
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: var(--pixel-shadow);
+  display: flex;
+  flex-direction: column;
+}
+.guide-card.green { background: #e1eaff; }
+.guide-card.orange { background: #ffebcc; border-color: var(--ink); }
+.guide-card > p:not(.card-eyebrow) { flex: 1; }
+.card-icon { border: 2px solid var(--ink); border-radius: 0; font-family: var(--font-heading); }
+
+@media (max-width: 760px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-card { padding: 24px; }
+}
+
+.examples-grid { margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.examples-grid h2 { font-size: 34px; margin: 12px 0; line-height: 1.1; }

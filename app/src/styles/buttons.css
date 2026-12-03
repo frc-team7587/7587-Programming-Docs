@@ -1,0 +1,29 @@
+/* Header navigation, back buttons, card links, and their hover and pressed states. */
+.header-link { font-size: 18px; text-decoration: none; }
+
+.card-link { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid #c0cbe0; font-weight: 700; text-decoration: none; }
+.card-link:hover, .header-link:hover, .resource-links a:hover, .doc-link:hover { text-decoration: underline; }
+
+.back-link { display: inline-block; margin-bottom: 42px; color: var(--muted); text-decoration: none; }
+
+.card-link, .header-link, .back-link {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 16px;
+  background: #fff8ec;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  text-decoration: none;
+}
+.card-link { background: #305bd4; color: white; }
+.card-link:hover, .header-link:hover, .back-link:hover { background: var(--accent); color: var(--ink); text-decoration: none; }
+.card-link:active, .header-link:active, .back-link:active { transform: translate(3px, 3px); box-shadow: none; }
+
+.header-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+.card-link { align-items: center; gap: 12px; }
+
+@media (max-width: 760px) {
+  .header-link { font-size: 16px; padding: 7px 10px; }
+}

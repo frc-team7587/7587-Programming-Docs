@@ -1,0 +1,29 @@
+/* Pixel-style navigation arrows and their standard equivalents in readable font mode. */
+.pixel-arrow {
+  display: inline-block; width: 16px; height: 16px;
+  flex-shrink: 0; background: currentColor; vertical-align: -.08em;
+}
+.pixel-arrow-right, .pixel-arrow-left, .pixel-arrow-down {
+  clip-path: polygon(50% 0, 75% 0, 75% 25%, 100% 25%, 100% 75%, 75% 75%, 75% 100%, 50% 100%, 50% 75%, 0 75%, 0 25%, 50% 25%);
+}
+.pixel-arrow-left { transform: rotate(180deg); }
+.pixel-arrow-down { transform: rotate(90deg); width: 12px; height: 12px; }
+.pixel-arrow-external {
+  clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 75%, 75% 50%, 50% 50%, 50% 75%, 25% 75%, 25% 100%, 0 100%, 0 75%, 25% 75%, 25% 50%, 50% 50%, 50% 25%, 25% 25%);
+}
+
+.settings[open] .pixel-arrow-down { transform: rotate(-90deg); }
+.readable-font .pixel-arrow {
+  clip-path: none;
+  transform: none;
+  background: none;
+  width: auto;
+  height: auto;
+  font: inherit;
+}
+.readable-font .pixel-arrow-left::before { content: '←'; }
+.readable-font .pixel-arrow-right::before { content: '→'; }
+.readable-font .pixel-arrow-external::before { content: '↗'; }
+.readable-font .pixel-arrow-down::before { content: '▸'; }
+.readable-font .settings[open] .pixel-arrow-down { transform: none; }
+.readable-font .settings[open] .pixel-arrow-down::before { content: '▾'; }
