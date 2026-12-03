@@ -1,3 +1,5 @@
+import robotArt from '../../img/pixel-2026-robot.png';
+import krakenArt from '../../img/pixel-kraken-motor.png';
 import { Link } from 'react-router-dom';
 import { guides } from '../data/guides';
 
@@ -16,9 +18,7 @@ export default function HomePage() {
           <h1>Programming<br /><em>handbook.</em></h1>
           <p className="hero-description">Motor controllers, configuration notes, and Java examples for the Team 7587 programming crew.</p>
         </div>
-        <div className="hero-art" aria-label="Abstract motor rotor illustration">
-          <div className="rotor"><div className="rotor-hub" /></div>
-          <span className="figure-caption">FIG. 01&nbsp;&nbsp; / &nbsp;&nbsp;ROTOR STUDY</span>
+        <div className="hero-art"><img className="robot-art" src={robotArt} alt="Team 7587 robot from the 2026 season" />
         </div>
       </section>
 
@@ -28,7 +28,7 @@ export default function HomePage() {
         <div className="guide-grid">
           {guides.map((guide) => (
             <article className={`guide-card ${guide.theme}`} key={guide.slug}>
-              <p className="card-eyebrow"><span className="card-icon" aria-hidden="true">⌘</span>{guide.eyebrow}</p>
+              <p className="card-eyebrow">{guide.slug === 'kraken' ? <img className="motor-art" src={krakenArt} alt="" /> : <span className="card-icon" aria-hidden="true">R</span>}{guide.eyebrow}</p>
               <h3>{guide.title}</h3>
               <p>{guide.description}</p>
               <Link className="card-link" to={`/guides/${guide.slug}`}>
@@ -51,3 +51,4 @@ export default function HomePage() {
     </main>
   );
 }
+

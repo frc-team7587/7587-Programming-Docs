@@ -1,3 +1,4 @@
+import teamLogo from '../img/pixel-7587-logo.png';
 import { Link, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import MotorGuide from './pages/MotorGuide';
@@ -17,8 +18,7 @@ export default function App() {
     <>
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Team 7587 Programming home">
-          <span className="brand-mark" aria-hidden="true">↗</span>
-          <span><strong>7587</strong><span className="brand-divider"> / </span><small>PROGRAMMING</small></span>
+          <img className="team-logo" src={teamLogo} alt="" /><span><span className="brand-divider"> / </span><small>PROGRAMMING</small></span>
         </Link>
         <Link className="header-link" to="/#resources">Resources ↗</Link>
       </header>
@@ -35,3 +35,4 @@ export default function App() {
     </>
   );
 }
+

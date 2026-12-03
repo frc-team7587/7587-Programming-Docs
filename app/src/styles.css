@@ -112,3 +112,8 @@ a { color: inherit; }
   .topic-layout { grid-template-columns: 1fr; }
   .topic-nav { position: static; }
 }
+
+.team-logo, .robot-art, .motor-art { display: block; height: auto; image-rendering: pixelated; }
+.team-logo { width: clamp(74px, 8vw, 112px); }
+.robot-art { width: min(80%, 430px); margin: 20px auto; }
+.motor-art { width: 58px; }
