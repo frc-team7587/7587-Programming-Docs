@@ -200,6 +200,22 @@ body { background-image: radial-gradient(#13234314 1px, transparent 1px); backgr
 .header-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 .settings { position: relative; }
 .settings summary { cursor: pointer; }
+.pixel-arrow {
+  display: inline-block; width: 16px; height: 16px;
+  flex-shrink: 0; background: currentColor; vertical-align: -.08em;
+}
+.pixel-arrow-right, .pixel-arrow-left, .pixel-arrow-down {
+  clip-path: polygon(50% 0, 75% 0, 75% 25%, 100% 25%, 100% 75%, 75% 75%, 75% 100%, 50% 100%, 50% 75%, 0 75%, 0 25%, 50% 25%);
+}
+.pixel-arrow-left { transform: rotate(180deg); }
+.pixel-arrow-down { transform: rotate(90deg); width: 12px; height: 12px; }
+.pixel-arrow-external {
+  clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 75%, 75% 50%, 50% 50%, 50% 75%, 25% 75%, 25% 100%, 0 100%, 0 75%, 25% 75%, 25% 50%, 50% 50%, 50% 25%, 25% 25%);
+}
+.card-link { align-items: center; gap: 12px; }
+.settings summary { list-style: none; }
+.settings summary::-webkit-details-marker { display: none; }
+.settings[open] .pixel-arrow-down { transform: rotate(-90deg); }
 .settings-panel {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 5;
   width: 248px; max-width: calc(100vw - 40px);

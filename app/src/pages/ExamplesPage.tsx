@@ -1,3 +1,4 @@
+import PixelArrow from '../PixelArrow';
 import { Link } from 'react-router-dom';
 
 // Add a repository here to display another card on the Examples page.
@@ -28,7 +29,7 @@ const examples = [
 export default function ExamplesPage() {
   return (
     <main className="page-shell guide-page">
-      <Link className="back-link" to="/">← Home</Link>
+      <Link className="back-link" to="/"><PixelArrow direction="left" /> Home</Link>
       <h1>Code examples</h1>
       <div className="guide-grid examples-grid">
         {examples.map(example => (
@@ -38,7 +39,7 @@ export default function ExamplesPage() {
             <p>{example.description}</p>
             <a className="card-link" href={example.url} target="_blank" rel="noreferrer"
               aria-label={`View ${example.team} repository on GitHub (opens in a new tab)`}>
-              View on GitHub <span aria-hidden="true">↗</span>
+              View on GitHub <PixelArrow direction="external" />
             </a>
           </article>
         ))}

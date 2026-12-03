@@ -1,3 +1,4 @@
+import PixelArrow from '../PixelArrow';
 import robotArt from '../../img/pixel-2026-robot.png';
 import krakenArt from '../../img/pixel-kraken-motor.png';
 import { Link } from 'react-router-dom';
@@ -32,7 +33,7 @@ export default function HomePage() {
               <h3>{guide.title}</h3>
               <p>{guide.description}</p>
               <Link className="card-link" to={`/guides/${guide.slug}`}>
-                <span>Open guide</span><span aria-hidden="true">↗</span>
+                <span>Open guide</span><PixelArrow direction="right" />
               </Link>
             </article>
           ))}
@@ -44,7 +45,7 @@ export default function HomePage() {
         <h2 id="resources-heading">Resources</h2>
         <nav className="resource-links" aria-label="External documentation">
           {resources.map((resource) => (
-            <a key={resource.label} href={resource.href} target="_blank" rel="noreferrer">{resource.label} ↗</a>
+            <a key={resource.label} href={resource.href} target="_blank" rel="noreferrer">{resource.label} <PixelArrow direction="external" /></a>
           ))}
         </nav>
       </section>

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
+import PixelArrow from './PixelArrow';
 
 function usePreference(name: string) {
   const key = '7587.' + name;
@@ -26,7 +27,7 @@ export default function Settings() {
     }} onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
     }}>
-      <summary className="header-link">Settings</summary>
+      <summary className="header-link"><PixelArrow direction="down" /> Settings</summary>
       <div className="settings-panel">
         <label><input type="checkbox" checked={dark} onChange={e => setDark(e.target.checked)} />Dark mode</label>
         <label><input type="checkbox" checked={readable} onChange={e => setReadable(e.target.checked)} />Readable font</label>

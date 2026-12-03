@@ -1,3 +1,4 @@
+import PixelArrow from '../PixelArrow';
 import { Link, useSearchParams } from 'react-router-dom';
 
 // Add one folder per topic with a Markdown note and an optional sources.txt.
@@ -23,7 +24,7 @@ export default function MotorGuide({ platform }: { platform: 'Kraken' | 'REV' })
   const active = topics.find(topic => topic.id === params.get('topic')) ?? topics[0];
   return (
     <main className="page-shell guide-page">
-      <Link className="back-link" to="/">← All guides</Link>
+      <Link className="back-link" to="/"><PixelArrow direction="left" /> All guides</Link>
       <h1>{platform} motors</h1>
       <div className="topic-layout">
         <nav className="topic-nav" aria-label={platform + ' topics'}>
