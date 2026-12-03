@@ -198,12 +198,29 @@ body { background-image: radial-gradient(#13234314 1px, transparent 1px); backgr
 .settings summary { cursor: pointer; }
 .settings-panel {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 5;
-  width: 200px; padding: 6px 12px; background: white;
-  border: 2px solid var(--ink); box-shadow: var(--pixel-shadow);
-  font: 500 16px/1.4 system-ui, sans-serif;
+  width: 248px; max-width: calc(100vw - 40px);
+  padding: 8px; background: #e1eaff;
+  border: 3px solid var(--ink); box-shadow: var(--pixel-shadow);
+  font: 400 23px/1.25 var(--font-body);
 }
-.settings label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
-.settings input { width: 18px; height: 18px; accent-color: #305bd4; }
+.settings label {
+  display: flex; align-items: center; gap: 12px; min-height: 44px;
+  padding: 9px 8px; cursor: pointer;
+}
+.settings label + label { border-top: 2px solid var(--line); }
+.settings label:hover { background: #c0d1ff; }
+.settings input {
+  appearance: none; width: 22px; height: 22px; flex-shrink: 0;
+  margin: 0; border: 2px solid var(--ink); border-radius: 0;
+  background: #fff8ec; box-shadow: 2px 2px 0 var(--ink); cursor: pointer;
+  display: grid; place-items: center;
+}
+.settings input:checked { background: var(--accent); }
+.settings input:checked::after {
+  content: ''; width: 10px; height: 6px; border-left: 3px solid #132343;
+  border-bottom: 3px solid #132343; transform: translateY(-2px) rotate(-45deg);
+}
+.readable-font .settings-panel { font-size: 16px; }
 .readable-font { --font-body: system-ui, sans-serif; --font-heading: system-ui, sans-serif; font-size: 18px; }
 .readable-font .topic-content, .readable-font .guide-card > p:not(.card-eyebrow) { font-size: 18px; line-height: 1.65; }
 .readable-font .hero-description { font-size: 21px; }
@@ -216,6 +233,9 @@ body { background-image: radial-gradient(#13234314 1px, transparent 1px); backgr
 .dark-mode .guide-card.green, .dark-mode .topic-nav { background: #17243b; }
 .dark-mode .guide-card.orange { background: #30231e; border-color: #d6995b; }
 .dark-mode .content-panel, .dark-mode .settings-panel { background: #161d2a; }
+.dark-mode .settings-panel { background: #17243b; }
+.dark-mode .settings label:hover { background: #243f78; }
+.dark-mode .settings input:not(:checked) { background: #0c1019; }
 .dark-mode .header-link, .dark-mode .back-link { background: #1e304e; color: #edf2ff; }
 .dark-mode :is(.card-link,.header-link,.back-link):hover { background: var(--accent); color: #101929; }
 .dark-mode .topic-nav a:hover { background: #304978; color: white; }
