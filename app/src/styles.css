@@ -216,6 +216,20 @@ body { background-image: radial-gradient(#13234314 1px, transparent 1px); backgr
 .settings summary { list-style: none; }
 .settings summary::-webkit-details-marker { display: none; }
 .settings[open] .pixel-arrow-down { transform: rotate(-90deg); }
+.readable-font .pixel-arrow {
+  clip-path: none;
+  transform: none;
+  background: none;
+  width: auto;
+  height: auto;
+  font: inherit;
+}
+.readable-font .pixel-arrow-left::before { content: '←'; }
+.readable-font .pixel-arrow-right::before { content: '→'; }
+.readable-font .pixel-arrow-external::before { content: '↗'; }
+.readable-font .pixel-arrow-down::before { content: '▸'; }
+.readable-font .settings[open] .pixel-arrow-down { transform: none; }
+.readable-font .settings[open] .pixel-arrow-down::before { content: '▾'; }
 .settings-panel {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 5;
   width: 248px; max-width: calc(100vw - 40px);
