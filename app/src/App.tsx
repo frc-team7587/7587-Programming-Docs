@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage';
 import ExamplesPage from './pages/ExamplesPage';
 import MotorGuide from './pages/MotorGuide';
 import Settings from './Settings';
+import PixelCursor from './components/PixelCursor';
 
 function NotFoundPage() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
 
   return (
     <>
+      <PixelCursor />
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Team 7587 Programming home">
           <img className="team-logo" src={teamLogo} alt="" /><span><span className="brand-divider"> / </span><small>PROGRAMMING</small></span>

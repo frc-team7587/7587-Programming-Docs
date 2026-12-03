@@ -1,0 +1,40 @@
+/* Custom pixel hand cursor, click animation, and R-key Easter egg. */
+.rad-cursor-image { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --pixel-cursor: url('../../img/cursors/pixel-finger-not-clicked.png') 3 1, auto;
+  }
+
+  :root.cursor-clicked {
+    --pixel-cursor: url('../../img/cursors/pixel-finger-clicked.png') 3 1, auto;
+  }
+
+  :root.cursor-rad {
+    --pixel-cursor: url('../../img/cursors/pixel-finger-rad.png') 3 1, auto;
+  }
+
+  :root:not(.readable-font) body,
+  :root:not(.readable-font) :is(a, button, summary, label, input[type="checkbox"]) {
+    cursor: var(--pixel-cursor);
+  }
+
+  /* R is an intentional shortcut in either font mode. Use a sprite
+     overlay to update even when the native cursor is stationary. */
+  :root.cursor-rad body, :root.cursor-rad body * {
+    cursor: var(--pixel-cursor) !important;
+  }
+  :root.cursor-rad.cursor-position-known body,
+  :root.cursor-rad.cursor-position-known body * {
+    cursor: none !important;
+  }
+  :root.cursor-rad.cursor-position-known .rad-cursor-image {
+    display: block;
+    position: fixed;
+    z-index: 2147483647;
+    width: 32px;
+    height: 30px;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+}
