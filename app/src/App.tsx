@@ -1,8 +1,6 @@
 import { Link, Route, Routes } from 'react-router-dom';
-import { guides } from './data/guides';
 import HomePage from './pages/HomePage';
-import KrakenGuidePage from './pages/KrakenGuidePage';
-import RevGuidePage from './pages/RevGuidePage';
+import MotorGuide from './pages/MotorGuide';
 
 function NotFoundPage() {
   return (
@@ -27,8 +25,8 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/guides/kraken" element={<KrakenGuidePage />} />
-        <Route path="/guides/rev" element={<RevGuidePage />} />
+        <Route path="/guides/kraken" element={<MotorGuide platform="Kraken" />} />
+        <Route path="/guides/rev" element={<MotorGuide platform="REV" />} />
         {/* ADD A PAGE ROUTE HERE when you create another guide page. */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
