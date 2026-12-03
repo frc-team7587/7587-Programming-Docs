@@ -31,7 +31,9 @@ export default function HomePage() {
           {guides.map((guide) => (
             <article className={`guide-card ${guide.theme}`} key={guide.slug}>
               <p className="card-eyebrow">
-                <img className="motor-art" src={guide.slug === 'kraken' ? krakenArt : revMotorArt} alt="" />
+                <span className="motor-art-slot">
+                  <img className={`motor-art motor-art-${guide.slug}`} src={guide.slug === 'kraken' ? krakenArt : revMotorArt} alt="" />
+                </span>
                 {guide.eyebrow}
               </p>
               <h3>{guide.title}</h3>
