@@ -1,6 +1,7 @@
 import PixelArrow from '../PixelArrow';
 import robotArt from '../../img/pixel-2026-robot.png';
 import krakenArt from '../../img/pixel-kraken-motor.png';
+import revMotorArt from '../../img/pixel-rev-neo-motor.png';
 import { Link } from 'react-router-dom';
 import { guides } from '../data/guides';
 
@@ -29,7 +30,10 @@ export default function HomePage() {
         <div className="guide-grid">
           {guides.map((guide) => (
             <article className={`guide-card ${guide.theme}`} key={guide.slug}>
-              <p className="card-eyebrow">{guide.slug === 'kraken' ? <img className="motor-art" src={krakenArt} alt="" /> : <span className="card-icon" aria-hidden="true">R</span>}{guide.eyebrow}</p>
+              <p className="card-eyebrow">
+                <img className="motor-art" src={guide.slug === 'kraken' ? krakenArt : revMotorArt} alt="" />
+                {guide.eyebrow}
+              </p>
               <h3>{guide.title}</h3>
               <p>{guide.description}</p>
               <Link className="card-link" to={`/guides/${guide.slug}`}>
