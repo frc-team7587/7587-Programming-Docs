@@ -1,5 +1,7 @@
 import PixelArrow from '../PixelArrow';
-import robotArt from '../../img/pixel-2026-robot.png';
+import { useState } from 'react';
+import robotArt from '../../img/robots/2026/pixel-2026-robot-intake-up.png';
+import loweredArt from '../../img/robots/2026/pixel-2026-robot-intake-down.png';
 import krakenArt from '../../img/pixel-kraken-motor.png';
 import revMotorArt from '../../img/pixel-rev-neo-motor.png';
 import { Link } from 'react-router-dom';
@@ -12,6 +14,7 @@ const resources = [
 ];
 
 export default function HomePage() {
+  const [lowered, setLowered] = useState(false);
   return (
     <main className="page-shell">
       <section className="hero">
@@ -20,8 +23,11 @@ export default function HomePage() {
           <h1>Programming<br /><em>handbook.</em></h1>
           <p className="hero-description">Motor controllers, configuration notes, and Java examples for the Team 7587 programming crew.</p>
         </div>
-        <div className="hero-art"><img className="robot-art" src={robotArt} alt="Team 7587 robot from the 2026 season" />
-        </div>
+        <button type="button" className="hero-art robot-toggle" aria-label="Lower robot intake"
+          aria-pressed={lowered} onClick={() => setLowered(!lowered)}>
+          <img className="robot-art" src={lowered ? loweredArt : robotArt} alt="Team 7587's 2026 robot" />
+          <span className="figure-caption">{lowered ? 'Raise intake' : 'Lower intake'}</span>
+        </button>
       </section>
 
       <section className="section-block" aria-labelledby="motor-heading">
