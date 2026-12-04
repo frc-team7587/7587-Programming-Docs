@@ -1,4 +1,5 @@
 import teamLogo from '../img/pixel-7587-logo.png';
+import brokenRobot from '../img/robots/2026/pixel-2026-robot-broken.png';
 import { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage';
@@ -10,9 +11,15 @@ import PixelCursor from './components/PixelCursor';
 function NotFoundPage() {
   return (
     <main className="page-shell">
-      <p className="eyebrow">404 / PAGE NOT FOUND</p>
-      <h1>This page does not exist yet.</h1>
-      <Link to="/">Return to the handbook home</Link>
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">ERROR 404</p>
+          <h1>Page offline.</h1>
+          <p className="hero-description">We couldn’t find a handbook page at this address.</p>
+          <Link className="card-link" to="/">Back to handbook</Link>
+        </div>
+        <div className="hero-art"><img className="robot-art" src={brokenRobot} alt="Broken Team 7587 robot" /></div>
+      </section>
     </main>
   );
 }
