@@ -6,7 +6,7 @@ const examples = [
   {
     team: 'Team 7587 · Metuchen Momentum',
     title: 'Practice designs',
-    description: 'Our 2026–27 practice projects include moving one motor, setting up a simple swerve drive, and rewriting Larry, our 2026 robot, to use Kraken motors in place of the original REV setup.',
+    description: 'Explore Team 7587 practice code for single motors, swerve drive, and Kraken mechanisms.',
     url: 'https://github.com/frc-team7587/26-27-Practice-Designs',
     theme: 'orange',
   },

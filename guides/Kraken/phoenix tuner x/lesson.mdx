@@ -1,0 +1,20 @@
+# Phoenix Tuner X: find and test one Kraken
+
+Identify the controller on a secured single-roller practice fixture. Record the device ID and CAN bus before issuing a request.
+
+## Identify the motor while disabled
+
+1. Use a single secured, unloaded practice roller with a mentor. Keep hands and loose items clear. Have one operator at Driver Station ready to disable. Enabling the robot can also enable other mechanisms, so use a practice program with no competing commands or other moving hardware.
+2. Connect the laptop to the practice robot, open Phoenix Tuner X, and select the roboRIO as the connection target. Check its connection and diagnostic server status. Open **Devices** and find the Talon FX on the expected CAN bus.
+3. Match the device ID to the fixture. Use the device identification blink to confirm which physical controller you selected. Record the bus and ID together. If identification is uncertain, resolve it while disabled.
+4. Check the configured current limit for this fixture with your mentor. Open the device's **Control** tab, choose **DutyCycleOut**, and start at zero. A duty cycle of 0.05 means five percent output. Speed depends on the mechanism and its load.
+
+## Run one brief observation
+
+Agree on what “forward” should look like from a named side of the fixture. With the area clear and the request at zero, enable device control in Tuner X and have the operator enable the practice robot in Driver Station. FRC control requires both enables. Apply a small, mentor-approved positive request briefly. Return the request to zero, disable Driver Station, and turn off Tuner control. Disable immediately if anything unexpected moves.
+
+Write down which roller moved, its direction, and whether it spun down after zero. If nothing moved, end the test and inspect the status and faults before changing output. A small request can be insufficient to overcome friction.
+
+## Compare with the Java test
+
+If the expected roller moved in Tuner, you have evidence for the device identity and its ability to move during that test. Compare the identified device with the CAN ID in RobotContainer. The Java lesson uses VoltageOut, so read its request in volts.

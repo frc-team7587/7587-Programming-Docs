@@ -1,5 +1,13 @@
+# Getting started
 start here
-controller setup
+# Intake roller
 motor configuration
+controller setup
+# Commands and controller bindings
+roller commands
+controller bindings
+# Shooter flywheel
+flywheel feedback
+# Measurements and troubleshooting
 encoder practice
 reading a dashboard

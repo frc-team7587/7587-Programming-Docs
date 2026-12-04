@@ -1,0 +1,44 @@
+# Bind the Xbox controller in RobotContainer
+
+import CommandWalkthrough from '../../../app/src/components/CommandWalkthrough';
+
+## RobotContainer.java
+
+Use this complete container in a fresh practice project. In an existing robot project, keep its other subsystems and autonomous chooser and add the fields and binding you need. CAN ID 12 and 20 A are illustrative. Verify the fixture's address and approved current limit before running hardware.
+
+```java
+package frc.robot;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.NeoRoller;
+import frc.robot.subsystems.SparkRollerIO;
+
+public class RobotContainer {
+    private final CommandXboxController driver = new CommandXboxController(0);
+    private final NeoRoller roller = new NeoRoller(new SparkRollerIO(12, 20));
+
+    public RobotContainer() {
+        configureBindings();
+    }
+
+    private void configureBindings() {
+        driver.a().whileTrue(roller.runRollers(1.2));
+    }
+
+    public Command getAutonomousCommand() {
+        return Commands.none();
+    }
+}
+```
+
+The 0 selects the controller in Driver Station USB slot 0. The 12 selects a CAN device. Swapping the two numbers addresses different hardware. The constructor registers the binding once. The command-based template's scheduler checks the trigger as the robot runs.
+
+## Step through the binding
+
+Predict the voltage request before each step. The display models a successful configuration and an enabled robot. Its numbers show the software request; a real encoder would be needed to measure speed.
+
+<CommandWalkthrough platform="REV" />
+
+**Why whileTrue?** A press schedules this command and release cancels it. With onTrue alone, this particular startEnd command would keep running after release until something else ended it. For physical testing, use a secured roller fixture with a mentor and an operator ready to disable.

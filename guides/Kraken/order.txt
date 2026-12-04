@@ -1,7 +1,20 @@
+# Getting started
 start here
+phoenix tuner x
+# Intake roller
+roller config
 setting up the motor
+# Commands and controller bindings
 trace a command
+controller bindings
+# Shooter flywheel
+flywheel feedback
+# Measurements and troubleshooting
 reading feedback
+roller units
+troubleshooting a jog
+# Configuration reference
 configuring the motor
 talon fx configuration settings
+# Practice project
 example

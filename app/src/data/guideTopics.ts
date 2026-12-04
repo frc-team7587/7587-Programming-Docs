@@ -27,7 +27,7 @@ export function getTopics(platform: Platform) {
     return index === -1 ? order.length : index;
   }
 
-  return Object.entries(files)
+  const topics = Object.entries(files)
     .filter(([path]) => path.startsWith(`../../../guides/${platform}/`) && /\.mdx?$/.test(path))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, note]) => {
@@ -42,4 +42,20 @@ export function getTopics(platform: Platform) {
       };
     })
     .sort((a, b) => topicPosition(a.id) - topicPosition(b.id));
+
+  // A heading in order.txt starts a section. Folder names below it are its lessons.
+  let heading = 'Lessons';
+  const sectionByTopic = new Map<string, string>();
+  for (const line of order) {
+    if (line.startsWith('# ')) heading = line.slice(2).trim();
+    else sectionByTopic.set(line, heading);
+  }
+  const sections = new Map<string, typeof topics>();
+  for (const topic of topics) {
+    const name = sectionByTopic.get(topic.id) ?? 'More lessons';
+    const group = sections.get(name) ?? [];
+    group.push(topic);
+    sections.set(name, group);
+  }
+  return Array.from(sections, ([name, lessons]) => ({ name, lessons }));
 }

@@ -1,56 +1,39 @@
-# Your first Kraken subsystem
+# Connect the Talon FX to the subsystem
 
-If you can already bind a WPILib command to a button, you know who decides **when** a mechanism runs. Phoenix 6 adds three pieces inside the subsystem: a device object addresses the controller, a configuration describes its setup, and a control request tells it what to do now.
+IO means input/output. This class owns the Java handle for one motor controller. It translates “apply this voltage” into a Phoenix 6 call. The command lesson will use the same method for forward motion and stopping.
 
-## Find the device before writing a command
-
-A Kraken X60 or X44 has an integrated Talon FX motor controller. In Java, both use `TalonFX`. Open a 2026 WPILib Java project with the matching Phoenix 6 vendor dependency. With the robot disabled, identify the controller in Phoenix Tuner X. Record its CAN ID, bus, and mechanism. A controller on a CANivore and one on the roboRIO bus can have the same number, so the bus matters.
-
-## Build a roller command
-
-This 2026 command-based example assumes the roboRIO CAN bus. Pass the verified device ID and the mechanism's approved stator current limit when constructing the subsystem. For a CANivore, supply the project's matching CANBus object as the second argument to the TalonFX constructor.
+## TalonRollerIO.java
 
 ```java
 package frc.robot.subsystems;
 
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.DutyCycleOut;
+import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class KrakenRoller extends SubsystemBase {
+public class TalonRollerIO {
     private final TalonFX motor;
-    private final DutyCycleOut duty = new DutyCycleOut(0);
+    private final VoltageOut request = new VoltageOut(0.0);
     private final boolean ready;
 
-    public KrakenRoller(int canId, double statorLimitAmps) {
+    public TalonRollerIO(int canId, int currentLimitAmps) {
         motor = new TalonFX(canId);
-        var config = new TalonFXConfiguration();
-        config.CurrentLimits.StatorCurrentLimit = statorLimitAmps;
-        config.CurrentLimits.StatorCurrentLimitEnable = true;
-        var status = motor.getConfigurator().apply(config);
+        var config = RollerConfig.create(currentLimitAmps);
+        var status = motor.getConfigurator().apply(config, 0.25);
         ready = status.isOK();
         if (!ready) {
-            DriverStation.reportError("Kraken " + canId + " setup: " + status, false);
+            DriverStation.reportError("Roller " + canId + " config: " + status, false);
         }
     }
 
-    public Command jog() {
-        return runEnd(() -> {
-            if (ready) {
-                motor.setControl(duty.withOutput(0.10));
-            }
-        }, motor::stopMotor);
+    public void setVolts(double volts) {
+        if (ready || volts == 0.0) {
+            motor.setControl(request.withOutput(volts));
+        }
     }
 }
 ```
 
-In RobotContainer, bind `driver.a().whileTrue(roller.jog());` using your existing CommandXboxController and subsystem instance. Trace one press: the scheduler starts the command, the command reuses the duty request, and the controller receives a demand of 10% forward output. Releasing the button ends the command and calls stopMotor. Ten percent describes output; speed still depends on load.
+The constructor runs once when RobotContainer creates the IO object. This constructor assumes the roboRIO CAN bus. For a device on CANivore, pass the matching CANBus object to the TalonFX constructor. The 0.25 in apply is the timeout in seconds. The ready flag lets the subsystem request motion after configuration succeeds. A zero-volt stop is always allowed.
 
-Apply configuration once during initialization. Reapplying a full configuration in periodic can repeatedly overwrite settings and block the robot loop. The two configuration reference pages explain how to change one group and check the result.
-
-## First observation
-
-Start by predicting the behavior with the robot disabled. For a physical check, have a mentor secure the test mechanism, clear the area, and have an operator ready to disable. Compare the observed direction with the team's definition of positive. If setup reported an error, fix the ID, bus, or device connection first.
+**Follow the units:** Passing 1.2 to setVolts asks for 1.2 volts. It does not promise a particular roller speed. The VoltageOut field is reused each time the requested voltage changes.

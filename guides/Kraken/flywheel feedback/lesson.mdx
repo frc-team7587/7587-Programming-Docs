@@ -1,0 +1,23 @@
+# Read a shooter flywheel speed trace
+
+import Quiz from '../../../app/src/components/Quiz';
+
+A flywheel stores energy while it spins. For a programming exercise, imagine a wheel spinning freely in simulation. Your job is to tell a driver whether its measured speed has settled near a requested speed. You can practice that decision using recorded numbers alone.
+
+## Read the encoder
+
+Inside the Talon FX hardware IO class, getVelocity() supplies a status signal. Read it in turns per second and check its status. This example assumes the configured feedback ratio already describes the wheel.
+
+```java
+var speed = motor.getVelocity();
+boolean valid = speed.getStatus().isOK();
+double measuredRps = speed.getValueAsDouble();
+```
+
+## Compare a target with a measurement
+
+The target in this paper exercise is 10 turns/s. Imagine three equally spaced samples: **7.0, 9.9, and 10.1 turns/s**. The first is below target. The last two are both within 0.2 turns/s of target, even though one is slightly high. Comparing the absolute difference lets you count errors on either side.
+
+<Quiz question="Which evidence would best support showing a steady-speed indicator?" options={["The controller received the target", "Several fresh encoder readings stayed within tolerance", "One reading crossed the target"]} correct={1} />
+
+An intake command in the previous section requests a voltage. A flywheel speed indicator needs feedback: the requested output alone cannot tell you how quickly the wheel turned. Keep the target, measurement, and their units together in your log.

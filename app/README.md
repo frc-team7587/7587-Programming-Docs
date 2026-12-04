@@ -17,7 +17,7 @@ The lesson text lives in `guides/Kraken/` and `guides/REV/` at the repository ro
 
 ## Sidebar order
 
-Edit `guides/Kraken/order.txt` or `guides/REV/order.txt` to rearrange lessons. List the exact topic folder names, one per line, in your preferred order. New topic folders missing from the list appear at the end in alphabetical order.
+Edit `guides/Kraken/order.txt` or `guides/REV/order.txt` to rearrange lessons. Write a heading such as `# Intake roller`, then list its exact topic folder names, one per line. Move a folder name to another heading to regroup its lesson while keeping its URL. Unlisted folders appear alphabetically under More lessons.
 
 ## Website styling
 

@@ -13,7 +13,7 @@ export const guides: Guide[] = [
     slug: 'kraken',
     title: 'Kraken motors',
     eyebrow: 'CTRE / Phoenix 6',
-    description: 'Work with Kraken X60 and X44 motors using Talon FX controllers and Phoenix 6.',
+    description: 'Build a Talon FX roller from configuration through commands, Xbox bindings, and encoder feedback.',
     theme: 'green',
   },
   {

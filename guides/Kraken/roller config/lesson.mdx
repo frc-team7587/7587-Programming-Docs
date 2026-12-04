@@ -1,0 +1,35 @@
+# Build the roller config
+
+A controller needs two kinds of information: how the mechanism is set up, and what to do right now. This file answers the first question. Build the example across these lessons in a 2026 command-based Java practice project with Phoenix 6 installed. Put each named file under `src/main/java` in the folder matching its package.
+
+## RollerConfig.java
+
+```java
+package frc.robot.subsystems;
+
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.signals.NeutralModeValue;
+
+public final class RollerConfig {
+    private RollerConfig() {}
+
+    public static TalonFXConfiguration create(int currentLimitAmps) {
+        var config = new TalonFXConfiguration();
+        config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+        config.CurrentLimits.StatorCurrentLimit = currentLimitAmps;
+        config.CurrentLimits.StatorCurrentLimitEnable = true;
+        return config;
+    }
+}
+```
+
+Read the method from the bottom up. It hands back a settings object. Coast lets the roller spin down after output stops. The current limit comes from the caller, so the same file can be read without guessing which mechanism it was written for. Phoenix has separate stator and supply settings. This example enables the stator limit, which constrains current on the motor side.
+
+**Predict:** If you call create and put its result in a variable, has the physical controller changed yet?
+
+<details>
+<summary>Check your answer</summary>
+
+Only the Java object exists at this point. In the next lesson the constructor sends it with motor.getConfigurator().apply and checks the returned status. That is the line to find when a settings change appears to have no effect.
+
+</details>

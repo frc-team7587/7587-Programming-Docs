@@ -1,1 +1,2 @@
-https://google.com
+https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html
+https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/controls/DutyCycleOut.html

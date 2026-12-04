@@ -1,4 +1,94 @@
-# Example
+# Standalone practice: hold A to jog one roller
+
+This independent one-motor exercise uses its own RobotContainer and the roboRIO CAN bus. Keep it in a separate practice project. This alternative exercise builds the roller directly in one subsystem and uses a duty-cycle request.
+
+If you can already bind a WPILib command to a button, you know who decides **when** a mechanism runs. Phoenix 6 adds three pieces inside the subsystem: a device object addresses the controller, a configuration describes its setup, and a control request tells it what to do now.
+
+## Find the device before writing a command
+
+A Kraken X60 or X44 has an integrated Talon FX motor controller. In Java, both use `TalonFX`. Open a 2026 WPILib Java project with the matching Phoenix 6 vendor dependency. With the robot disabled, identify the controller in Phoenix Tuner X. Record its CAN ID, bus, and mechanism. A controller on a CANivore and one on the roboRIO bus can have the same number, so the bus matters.
+
+## File 1: KrakenRoller.java
+
+Start with a fresh 2026 WPILib **Java command-based** practice project with Phoenix 6 installed. Save this class under `src/main/java/frc/robot/subsystems/KrakenRoller.java`. Keep the generated Robot and Main classes. Robot runs the command scheduler for you.
+
+This 2026 command-based example assumes the roboRIO CAN bus. Pass the verified device ID and the mechanism's approved stator current limit when constructing the subsystem. For a CANivore, supply the project's matching CANBus object as the second argument to the TalonFX constructor.
+
+```java
+package frc.robot.subsystems;
+
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.DutyCycleOut;
+import com.ctre.phoenix6.hardware.TalonFX;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+public class KrakenRoller extends SubsystemBase {
+    private final TalonFX motor;
+    private final DutyCycleOut duty = new DutyCycleOut(0);
+    private final boolean ready;
+
+    public KrakenRoller(int canId, double statorLimitAmps) {
+        motor = new TalonFX(canId);
+        var config = new TalonFXConfiguration();
+        config.CurrentLimits.StatorCurrentLimit = statorLimitAmps;
+        config.CurrentLimits.StatorCurrentLimitEnable = true;
+        var status = motor.getConfigurator().apply(config);
+        ready = status.isOK();
+        if (!ready) {
+            DriverStation.reportError("Kraken " + canId + " setup: " + status, false);
+        }
+    }
+
+    public Command jog() {
+        return runEnd(() -> {
+            if (ready) {
+                motor.setControl(duty.withOutput(0.10));
+            }
+        }, motor::stopMotor);
+    }
+}
+```
+
+## File 2: RobotContainer.java
+
+In the fresh practice project, use this complete class for `src/main/java/frc/robot/RobotContainer.java`. For an existing team robot, add the roller field and binding to its container and keep its existing subsystems. The example uses CAN ID 12 on the roboRIO bus, a 20 A stator limit, and an Xbox controller in Driver Station USB slot 0. These are example values. Match the ID and bus to Tuner X and confirm the mechanism's current limit with your mentor before deployment.
+
+```java
+package frc.robot;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.KrakenRoller;
+
+public class RobotContainer {
+    private static final int ROLLER_CAN_ID = 12;
+    private static final double STATOR_LIMIT_AMPS = 20.0;
+
+    private final CommandXboxController driver = new CommandXboxController(0);
+    private final KrakenRoller roller = new KrakenRoller(ROLLER_CAN_ID, STATOR_LIMIT_AMPS);
+
+    public RobotContainer() {
+        driver.a().whileTrue(roller.jog());
+    }
+
+    public Command getAutonomousCommand() {
+        return Commands.none();
+    }
+}
+```
+
+Use **WPILib: Build Robot Code** to compile before connecting to the robot. For a supervised run on the secured roller fixture, finish the Tuner X test and disable its control first. Deploy the practice project to the intended practice roboRIO. While disabled, confirm the Driver Station USB slot shows the A button changing and check for startup errors. Once the fixture is clear and the operator enables Teleoperated mode, briefly hold A, release it, then disable. Expect the jog request only during the hold. A roller can coast after release.
+
+Apply configuration once during initialization. Reapplying a full configuration in periodic can repeatedly overwrite settings and block the robot loop. The two configuration reference pages explain how to change one group and check the result.
+
+## First observation
+
+Start by predicting the behavior with the robot disabled. For a physical check, have a mentor secure the test mechanism, clear the area, and have an operator ready to disable. Compare the observed direction with the team's definition of positive. If setup reported an error, fix the ID, bus, or device connection first.
+
+## MDX practice
 
 import Quiz from '../../../app/src/components/Quiz';
 
@@ -13,4 +103,3 @@ int sum = a + b;
 ```
 
 <Quiz question="What is the value of sum?" options={["2", "5", "6"]} correct={1} />
-hello

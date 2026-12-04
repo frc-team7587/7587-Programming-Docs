@@ -1,0 +1,37 @@
+# Make a command the driver can run
+
+## NeoRoller.java
+
+The subsystem gives the mechanism a name and owns its IO. Its command factory returns an action that WPILib can schedule. Read the three arguments to startEnd as “on start,” “on end,” and “which subsystem this command needs.”
+
+```java
+package frc.robot.subsystems;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+public class NeoRoller extends SubsystemBase {
+    private final SparkRollerIO io;
+
+    public NeoRoller(SparkRollerIO io) {
+        this.io = io;
+    }
+
+    public Command runRollers(double volts) {
+        return Commands.startEnd(() -> io.setVolts(volts),
+                                 () -> io.setVolts(0.0), this);
+    }
+
+    public double motorRpm() {
+        return io.motorRpm();
+    }
+}
+```
+
+- **Build:** Calling runRollers(1.2) creates a command. The two lambdas save work for later.
+- **Start:** The scheduler runs the first lambda once. The IO sends motor.setVoltage(1.2).
+- **End:** Releasing the bound button or interrupting the command runs the second lambda. It requests zero volts.
+- **Ownership:** Passing this adds the roller as a requirement. WPILib uses requirements to resolve conflicts when two commands want the same subsystem.
+
+**Try a change on paper:** For a reverse command, which file needs editing? The existing factory already accepts a signed voltage. A second binding can call runRollers with a negative value. The config and IO stay the same.

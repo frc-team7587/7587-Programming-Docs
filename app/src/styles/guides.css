@@ -12,6 +12,8 @@
 .topic-nav { display: grid; gap: 4px; position: sticky; top: 16px; }
 .topic-nav a { padding: 12px 16px; border-radius: 5px; text-decoration: none; }
 .topic-nav a:hover { text-decoration: underline; }
+.topic-nav summary { padding: 10px; cursor: pointer; font-weight: bold; }
+.topic-nav details a { display: block; margin-left: 8px; }
 .topic-nav a[aria-current] { background: var(--primary); color: white; }
 .topic-content { width: 100%; overflow-wrap: anywhere; }
 .topic-content p { white-space: pre-line; }

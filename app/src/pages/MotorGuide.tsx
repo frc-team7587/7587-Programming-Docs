@@ -5,7 +5,8 @@ import { getTopics, type Platform } from '../data/guideTopics';
 
 export default function MotorGuide({ platform }: { platform: Platform }) {
   const [params] = useSearchParams();
-  const topics = getTopics(platform);
+  const sections = getTopics(platform);
+  const topics = sections.flatMap(section => section.lessons);
   const active = topics.find(topic => topic.id === params.get('topic')) ?? topics[0];
   return (
     <main className="page-shell guide-page">
@@ -13,8 +14,13 @@ export default function MotorGuide({ platform }: { platform: Platform }) {
       <h1>{platform} motors</h1>
       <div className="topic-layout">
         <nav className="topic-nav" aria-label={platform + ' topics'}>
-          {topics.map(topic => <Link key={topic.id} to={{ search: '?' + new URLSearchParams({ topic: topic.id }) }}
-            aria-current={topic === active ? 'page' : undefined}>{topic.title}</Link>)}
+          {sections.map(({ name, lessons }) => (
+            <details key={name} open={lessons.some(topic => topic === active)}>
+              <summary>{name}</summary>
+              {lessons.map(topic => <Link key={topic.id} to={{ search: '?' + new URLSearchParams({ topic: topic.id }) }}
+                aria-current={topic === active ? 'page' : undefined}>{topic.title}</Link>)}
+            </details>
+          ))}
         </nav>
         {active && <article className="content-panel topic-content">
           {active.Content ? <active.Content key={active.id} components={{ h1: 'h2', h2: 'h3' }} /> : <>

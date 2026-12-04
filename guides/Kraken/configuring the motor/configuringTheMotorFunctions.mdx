@@ -30,4 +30,4 @@ Changes the encoder’s reported mechanism position. Use it when you know the me
 
 8. tryUntilOk(attempts, () -> ...)
 
-Your team’s helper for retrying a startup call that returns a StatusCode. Use it for config writes and required encoder resets. Check the returned status and report the motor and operation if it still fails. For required setup, keep that mechanism idle on failure.
+Your team’s helper for retrying a startup call that returns a StatusCode. Use it for config writes and required encoder resets. Read the final status after the last attempt so your subsystem can report a setup failure.

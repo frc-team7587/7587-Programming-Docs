@@ -1,5 +1,7 @@
 # Start here: from a Java method to a moving roller
 
+In this path you will build a config, a hardware IO class, a subsystem command and an Xbox binding for one practice roller.
+
 Picture a game piece touching an intake roller. The roller turns because a **motor** turns its shaft. In this guide the motor is a **NEO**. A separate box, the **SPARK MAX**, controls the electrical output going to that motor. Your Java program runs on a third device, the **roboRIO**, and sends messages to the SPARK MAX.
 
 ## Start with Java you can run on paper
@@ -44,4 +46,4 @@ In the next lesson, `motor` holds a Java object that can send messages to a real
 - **REVLib** supplies the Java classes for talking to REV hardware. An import makes a class name available in a source file. The project also needs the library installed so the compiler can find that class.
 - **CAN** is the communication network carrying messages between the roboRIO and controllers. A CAN ID is a device address. A number like 8 in a constructor identifies a controller; it doesn't ask for eight turns.
 
-When you open **From Java to a NEO subsystem**, look for the fields, the constructor that fills them, and the method that reads a measurement. Those are the same three pieces you just traced.
+In **Connect the SPARK MAX to the subsystem**, find the motor field, the constructor that fills it, and the method that reads the encoder.

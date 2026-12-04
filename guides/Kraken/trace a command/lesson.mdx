@@ -1,50 +1,33 @@
-# Practice: trace one button press
+# Make a command the driver can run
 
-Read this small part of KrakenRoller with a pencil. Assume the robot is enabled, the roller starts still, and startup configuration succeeded. You can do the whole exercise on paper.
+## KrakenRoller.java
+
+The subsystem gives the mechanism a name and owns its IO. Its command factory returns an action that WPILib can schedule. Read the three arguments to startEnd as “on start,” “on end,” and “which subsystem this command needs.”
 
 ```java
-return runEnd(() -> {
-    if (ready) {
-        motor.setControl(duty.withOutput(0.10));
+package frc.robot.subsystems;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+public class KrakenRoller extends SubsystemBase {
+    private final TalonRollerIO io;
+
+    public KrakenRoller(TalonRollerIO io) {
+        this.io = io;
     }
-}, motor::stopMotor);
+
+    public Command runRollers(double volts) {
+        return Commands.startEnd(() -> io.setVolts(volts),
+                                 () -> io.setVolts(0.0), this);
+    }
+}
 ```
 
-**How to read the punctuation:** The block after `() ->` is an action WPILib can run later. The comma after the block separates that action from a second one. The second action, `motor::stopMotor`, tells WPILib which method to call when the command ends.
+- **Build:** Calling runRollers(1.2) creates a command. The two lambdas save work for later.
+- **Start:** The scheduler runs the first lambda once. The IO sends a VoltageOut request for 1.2 V.
+- **End:** Releasing the bound button or interrupting the command runs the second lambda. It requests zero volts.
+- **Ownership:** Passing this adds the roller as a requirement. WPILib uses requirements to resolve conflicts when two commands want the same subsystem.
 
-## Which line runs when?
-
-The binding is `driver.a().whileTrue(roller.jog());`. Predict the controller instruction at each point: the program creates the binding, the driver presses A, the driver keeps holding A, then the driver releases A.
-
-<details>
-<summary>Walk through the four moments</summary>
-
-1. **Create the binding.** Calling jog builds a command. The scheduler now knows which command goes with the A button. The motor has received no jog request yet.
-2. **Press.** The trigger schedules the command. When its action runs, ready is true and the controller receives the 0.10 request.
-3. **Hold.** On subsequent scheduler passes, the same action repeats. Each call requests 0.10. Ten calls do not add up to full output.
-4. **Release.** The trigger cancels the running command. Its end action calls stopMotor. A spinning roller can take time to come to rest.
-
-</details>
-
-## Be the programmer reading the log
-
-Here are invented readings from a roller configured to report roller turns per second. The requested output column records what the program asked the controller to do.
-
-```text
-Moment           Requested output     Measured roller speed
-Before press          0.00                  0 turns/s
-While held            0.10                  3 turns/s
-Just released         0.00                  2 turns/s
-A moment later        0.00                  0 turns/s
-```
-
-A teammate says, “The button release is broken because the third row still says 2.” Which column would you show them first? What would you inspect if the requested output *stayed* at 0.10 after release?
-
-<details>
-<summary>Compare your diagnosis</summary>
-
-The third row shows that the stop request already happened. The last two measurements are consistent with a roller slowing down. If the request stayed at 0.10, trace the button binding and the command's end action, then check whether another command sends output to the same controller. Changing an encoder conversion would only change the displayed speed.
-
-</details>
-
-**One more case:** Set ready to false in your paper trace. Pressing A can still schedule the command, but the if statement skips the output request. Which message from the constructor would help you explain that to the driver?
+**Try a change on paper:** For a reverse command, which file needs editing? The existing factory already accepts a signed voltage. A second binding can call runRollers with a negative value. The config and IO stay the same.

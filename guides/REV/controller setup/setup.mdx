@@ -1,41 +1,46 @@
-# From Java to a NEO subsystem
+# Connect the SPARK MAX to the subsystem
 
-A NEO is the motor. A SPARK MAX is the controller that powers it. Your robot program runs on the roboRIO and sends requests to the SPARK MAX over CAN. When you write `new SparkMax(...)`, Java creates a handle for a controller already on the robot. The constructor arguments identify which device to talk to and what kind of motor it drives.
+IO means input/output. This class owns the Java handle for one motor controller. It translates “apply this voltage” into a REVLib call. The command lesson will use the same method for forward motion and stopping.
 
-## Start with the robot project
-
-1. Open a 2026 WPILib Java command-based project. Add the 2026 REVLib vendor dependency using WPILib's vendor library manager. Build the project before adding mechanism code. An unresolved REV import points to the Java project setup.
-2. With the robot disabled, use REV Hardware Client to identify the SPARK MAX. Record its CAN ID beside the mechanism name. Use the same ID in the robot project. A successful Java build cannot tell you whether the physical device has that address.
-3. Put the class below in frc/robot/subsystems/NeoRoller.java under src/main/java. This first version only reads the encoder. The next lesson adds output control.
+## SparkRollerIO.java
 
 ```java
 package frc.robot.subsystems;
 
-import com.revrobotics.RelativeEncoder;
+import com.revrobotics.PersistMode;
+import com.revrobotics.REVLibError;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj.DriverStation;
 
-public class NeoRoller extends SubsystemBase {
+public class SparkRollerIO {
     private final SparkMax motor;
-    private final RelativeEncoder encoder;
+    private final boolean ready;
 
-    public NeoRoller(int canId) {
+    public SparkRollerIO(int canId, int currentLimitAmps) {
         motor = new SparkMax(canId, MotorType.kBrushless);
-        encoder = motor.getEncoder();
+        var config = RollerConfig.create(currentLimitAmps);
+        var status = motor.configure(config, ResetMode.kResetSafeParameters,
+                                     PersistMode.kPersistParameters);
+        ready = status == REVLibError.kOk;
+        if (!ready) {
+            DriverStation.reportError("Roller " + canId + " config: " + status, false);
+        }
+    }
+
+    public void setVolts(double volts) {
+        if (ready || volts == 0.0) {
+            motor.setVoltage(volts);
+        }
     }
 
     public double motorRpm() {
-        return encoder.getVelocity();
+        return motor.getEncoder().getVelocity();
     }
 }
 ```
 
-## Read the class as Java
+The constructor runs once when RobotContainer creates the IO object. kBrushless matches a NEO. The reset mode restores safe parameters before applying the config, and the persist mode saves the settings across power cycles. The ready flag lets the subsystem request motion after configuration succeeds. A zero-volt stop is always allowed.
 
-- **Fields** keep the motor and encoder handles available between method calls. The final keyword means each field keeps its assigned reference. The speed the encoder reports can still change.
-- **The constructor** receives an integer ID. Create one NeoRoller instance in RobotContainer using the team's verified ID. Creating another object does not create a second physical motor.
-- **The method** returns a measurement. With default conversion factors, getVelocity returns motor revolutions per minute and getPosition returns accumulated motor rotations.
-- **The superclass** makes this mechanism a WPILib subsystem. The command scheduler can reserve it for one command at a time when commands declare the subsystem as a requirement.
-
-**Try it on paper:** An encoder reports 600 RPM for one second. That is 10 motor rotations. If six motor turns produce one roller turn, how far did the roller turn? About 1.67 turns. Notice how the answer changes when you specify which shaft you mean.
+**Follow the units:** Passing 1.2 to setVolts asks for 1.2 volts. It does not promise a particular roller speed. Read the encoder to see the result.

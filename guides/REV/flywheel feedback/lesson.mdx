@@ -1,0 +1,21 @@
+# Read a shooter flywheel speed trace
+
+import Quiz from '../../../app/src/components/Quiz';
+
+A flywheel stores energy while it spins. For a programming exercise, imagine a wheel spinning freely in simulation. Your job is to tell a driver whether its measured speed has settled near a requested speed. You can practice that decision using recorded numbers alone.
+
+## Read the encoder
+
+Inside the SPARK MAX hardware IO class, getVelocity() on the relative encoder reports motor RPM with default conversion factors. For a direct-drive wheel, those motor revolutions are also wheel revolutions.
+
+```java
+double measuredRpm = motor.getEncoder().getVelocity();
+```
+
+## Compare a target with a measurement
+
+The target in this paper exercise is 600 RPM. Imagine three equally spaced samples: **420, 594, and 606 RPM**. The first is below target. The last two are both within 12 RPM of target, even though one is slightly high. Comparing the absolute difference lets you count errors on either side.
+
+<Quiz question="Which evidence would best support showing a steady-speed indicator?" options={["The controller received the target", "Several fresh encoder readings stayed within tolerance", "One reading crossed the target"]} correct={1} />
+
+An intake command in the previous section requests a voltage. A flywheel speed indicator needs feedback: the requested output alone cannot tell you how quickly the wheel turned. Keep the target, measurement, and their units together in your log.

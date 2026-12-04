@@ -1,0 +1,30 @@
+# Turn encoder readings into roller travel
+
+For this paper exercise, assume a 3:1 reduction. Your team wants to log how far an intake roller's surface traveled. The motor reports turns; the notebook needs meters. Sketch the motor shaft and the roller separately before writing the conversion.
+
+## Work one example by hand
+
+Suppose a 12-tooth gear on the motor drives a 36-tooth gear on the roller. One motor turn moves 12 teeth past the contact point. It takes three motor turns to move all 36 teeth of the roller gear past that point. For distances, six motor turns therefore give two roller turns.
+
+A roller 0.050 meters in diameter has a circumference of about 0.157 meters. Two turns move its surface about 0.314 meters. A slipping game piece can travel a different distance.
+
+```java
+// Inputs are the change in rotor turns and the roller diameter in meters.
+static double surfaceTravelMeters(double rotorTurnChange, double diameterMeters) {
+    double rollerTurns = rotorTurnChange / 3.0;
+    return rollerTurns * Math.PI * diameterMeters;
+}
+```
+
+This helper assumes the positive rotor direction is the chosen positive travel direction. Establish the sign on the mechanism. Use the difference between the final and initial position for the input.
+
+## Try a different signal
+
+Suppose Phoenix already reports **mechanism position** with SensorToMechanismRatio set to 3. At the start it reads 10 turns; at the end it reads 12. Would you feed the difference to the helper above?
+
+<details>
+<summary>Check the conversion</summary>
+
+The difference is already two roller turns. Multiply it directly by the circumference. The helper expects rotor turns and would divide by three a second time. Label the shaft and unit in your variable name so the next programmer can see which operation has already happened.
+
+</details>

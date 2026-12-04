@@ -1,0 +1,15 @@
+# Diagnose a quiet roller
+
+1. **Read the binding.** In RobotContainer, find driver.a().whileTrue(...). While disabled, check whether the A indicator changes in Driver Station on the USB slot named by the constructor.
+2. **Trace the action.** Find the first lambda in runRollers. It sends the requested voltage once when the scheduler starts the command. Its end action requests zero. Trace both paths through setVolts.
+3. **Read startup status.** The teaching example records the result of applying RollerConfig and reports errors in Driver Station. If ready is false, check the CAN address and bus while disabled.
+4. **Read the measurement.** A requested voltage tells you what the software asked for. Examine the device status and measured voltage and velocity to learn what happened. If a motor reports output but the mechanism appears stuck, end the test before investigating.
+
+**Try it:** The gamepad indicator changes, but the startup log contains a roller configuration error. Which source file explains why pressing A produces no motion?
+
+<details>
+<summary>Follow the condition</summary>
+
+TalonRollerIO.setVolts checks ready before accepting a nonzero request. A functioning joystick can schedule the command even when that check prevents output.
+
+</details>
