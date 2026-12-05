@@ -34,6 +34,12 @@
 
 .robot-art { width: min(80%, 430px); margin: 20px auto; }
 
+/* Keep the raised sprite's 30 x 28 pixel canvas centered in both poses. */
+.robot-stage { position: relative; width: min(80%, 430px); aspect-ratio: 30 / 28; margin: 20px auto; }
+.robot-stage .robot-art { position: absolute; bottom: 0; left: 0; width: 100%; max-width: none; margin: 0; }
+/* Lowered sprite is 31 x 21 pixels. Adjust left/bottom to fine-tune its chassis alignment. */
+.robot-stage .robot-art-lowered { width: 103.333333%; left: -3.333333%; bottom: 0; }
+
 .hero {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   border: 4px solid var(--ink);

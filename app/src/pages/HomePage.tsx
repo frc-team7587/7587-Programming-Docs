@@ -25,8 +25,9 @@ export default function HomePage() {
         </div>
         <button type="button" className="hero-art robot-toggle" aria-label="Lower robot intake"
           aria-pressed={lowered} onClick={() => setLowered(!lowered)}>
-          <img className="robot-art" src={lowered ? loweredArt : robotArt} alt="Team 7587's 2026 robot" />
-          <span className="figure-caption">{lowered ? 'Raise intake' : 'Lower intake'}</span>
+          <span className="robot-stage">
+            <img className={`robot-art${lowered ? ' robot-art-lowered' : ''}`} src={lowered ? loweredArt : robotArt} alt="Team 7587's 2026 robot" />
+          </span>
         </button>
       </section>
 
